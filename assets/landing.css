@@ -96,13 +96,20 @@
 }
 .pile__link { display: block; width: 100%; height: 100%; position: relative; overflow: hidden; background: var(--tile-bg); color: inherit; text-decoration: none; }
 .pile__link img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.pile__label {
-  position: absolute; left: 12px; bottom: 12px;
-  padding: 6px 10px;
-  background: #fff; color: #000;
-  font-size: 14px; line-height: 18px;
+/* The caption names the card on top of the pile: Neue Montreal Regular capitals, centred at the bottom. */
+@font-face { font-family: "Neue Montreal Caps"; font-weight: 400; font-display: swap; src: url("fonts/neue-montreal-regular-caps.woff2") format("woff2"); }
+.pile__caption {
+  flex: none;
+  margin: 0;
+  min-height: 1.25em;
+  text-align: center;
+  font-family: "Neue Montreal Caps", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--hero-ink) calc((1 - var(--ink-step)) * 100%), var(--flip-ink));
 }
-.pile__label b { font-weight: 700; margin-right: 4px; }
 
 /* Intro: scrolling flips the highlighted word and the project beside it. */
 .intro-scroll { position: relative; height: 250vh; }

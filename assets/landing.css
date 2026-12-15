@@ -94,8 +94,8 @@
   display: grid;
   place-items: center;
   font-family: "Neue Montreal Caps", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-weight: 700;
-  font-size: calc(min(42cqh, 46cqw, 240px) * .85);   /* the size of a card, so the pile hides it until the cards are gone */
+  font-weight: 400;
+  font-size: calc(min(42cqh, 46cqw, 240px) * .3);   /* small, so the pile hides it until the cards are gone */
   line-height: 1;
   color: color-mix(in srgb, var(--hero-ink) calc((1 - var(--ink-step)) * 100%), var(--flip-ink));
   pointer-events: none;
@@ -507,3 +507,6 @@ body *, body *::before, body *::after { letter-spacing: 0 !important; }
 .nav .theme-toggle .theme-toggle__label { display: none; }
 .nav .theme-toggle:hover { background: transparent; border-color: transparent; color: var(--nav-ink); opacity: .6; }
 .nav .theme-toggle svg { width: 22px; height: 22px; }
+
+/* Ro, 15 Dec 2026: no green dot on phones (comes after the nav rules above). */
+@media (max-width: 480px) { .nav .nav__status { display: none; } }

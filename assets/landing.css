@@ -45,28 +45,34 @@
 .nav .theme-toggle { transition: opacity .3s ease, color .3s ease; color: var(--nav-ink); border-color: var(--nav-ink); background: transparent; }
 .nav__cta .icon--arrow { margin-left: 2px; }
 
-/* Hero */
+/* Hero: tall, so the page scrolls through the project pile while the stage below stays pinned. */
 .rhero {
   position: relative;
-  display: grid;
-  place-items: center;
-  min-height: max(560px, 100svh - 45px);   /* fills the whole first screen under the nav */
-  overflow: hidden;
+  height: calc(max(560px, 100svh - 45px) + 260vh);
   background: color-mix(in srgb, var(--hero-bg) calc((1 - var(--p)) * 100%), var(--paper));
   color: var(--red-ink);
 }
-/* Headline: one line across the top in Neue Montreal Bold (Pangram Pangram), sized to the full width
-   by the script in index.html. The font file holds only capitals, full stop and space. */
+/* Headline in Neue Montreal Bold (Pangram Pangram), centred, one size for every line, sized by the
+   script in index.html. The font file holds only capitals, full stop and space. */
 @font-face { font-family: "Neue Montreal Caps"; font-weight: 700; font-display: swap; src: url("fonts/neue-montreal-bold-caps.woff2") format("woff2"); }
-.rhero { padding: var(--gutter); place-items: stretch; }
-.rhero__fit {
-  position: absolute;
-  left: var(--gutter);
-  right: var(--gutter);
-  top: calc(var(--gutter) * 1.5);
+
+.rhero__stage {
+  position: sticky;
+  top: 45px;
+  height: max(560px, 100svh - 45px);
+  overflow: hidden;
+  padding: calc(var(--gutter) * 1.5) var(--gutter) var(--gutter);
   display: flex;
   flex-direction: column;
-  gap: clamp(4px, .9vw, 14px);
+  gap: clamp(16px, 3vh, 40px);
+}
+.rhero__fit {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .14em;
+  text-align: center;
   font-family: "Neue Montreal Caps", "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-weight: 700;
   font-size: 5.5vw;
@@ -76,6 +82,27 @@
   color: color-mix(in srgb, var(--hero-ink) calc((1 - var(--ink-step)) * 100%), var(--flip-ink));
 }
 .rhero__line { font-family: inherit; display: block; width: max-content; text-box: trim-both cap alphabetic; }
+
+/* The pile fills the space under the headline; every card is the same square, centred. */
+.pile { flex: 1; position: relative; margin: 0; padding: 0; list-style: none; container-type: size; }
+.pile__card {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: min(84cqh, 80cqw, 460px);
+  aspect-ratio: 1;
+  margin-left: calc(min(84cqh, 80cqw, 460px) / -2);
+  margin-top: calc(min(84cqh, 80cqw, 460px) / -2);
+  will-change: transform;
+}
+.pile__link { display: block; width: 100%; height: 100%; position: relative; overflow: hidden; background: var(--tile-bg); box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 18px 40px -12px rgba(0, 0, 0, .35); color: inherit; text-decoration: none; }
+.pile__link img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pile__label {
+  position: absolute; left: 12px; bottom: 12px;
+  padding: 6px 10px;
+  background: #fff; color: #000;
+  font-size: 14px; line-height: 18px;
+}
+.pile__label b { font-weight: 700; margin-right: 4px; }
 
 /* Intro: scrolling flips the highlighted word and the project beside it. */
 .intro-scroll { position: relative; height: 250vh; }

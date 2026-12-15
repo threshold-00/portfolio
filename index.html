@@ -35,7 +35,7 @@
   <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css?v=92">
-  <link rel="stylesheet" href="assets/landing.css?v=65">
+  <link rel="stylesheet" href="assets/landing.css?v=66">
 </head>
 <body>
   <header class="nav">
@@ -57,7 +57,20 @@
   <main>
     <section class="rhero" aria-labelledby="rhero-h">
       <h1 id="rhero-h" class="visually-hidden">Ro makes things suck less.</h1>
-      <div class="rhero__fit" aria-hidden="true"><span class="rhero__line">Ro makes</span><span class="rhero__line">things</span><span class="rhero__line">suck less.</span></div>
+      <div class="rhero__stage">
+        <div class="rhero__fit" aria-hidden="true"><span class="rhero__line">Ro makes things suck less.</span></div>
+        <!-- Eight projects pile up as the page scrolls, and come off again on the way back up. The same work is listed under Work, so the pile is hidden from screen readers. -->
+        <ul class="pile" aria-hidden="true">
+          <li class="pile__card"><a class="pile__link" href="/projectafterpaywebsite" tabindex="-1"><img src="assets/img/home/afterpay-site-1.webp" alt="" decoding="async"><span class="pile__label"><b>Afterpay</b> B2B website</span></a></li>
+          <li class="pile__card"><div class="pile__link"><img src="assets/img/home/deliveroo.webp" alt="" decoding="async"><span class="pile__label"><b>Deliveroo</b> Social ads</span></div></li>
+          <li class="pile__card"><a class="pile__link" href="/projectnorthex" tabindex="-1"><img src="assets/img/home/northex.webp" alt="" decoding="async"><span class="pile__label"><b>NorthEx</b> Brand identity</span></a></li>
+          <li class="pile__card"><a class="pile__link" href="/projectrealdays" tabindex="-1"><img src="assets/img/home/realdays-1.webp" alt="" decoding="async"><span class="pile__label"><b>RealDays</b> Product</span></a></li>
+          <li class="pile__card"><div class="pile__link"><img src="assets/img/home/axismeats.webp" alt="" decoding="async"><span class="pile__label"><b>Axis Meats</b> Brand identity</span></div></li>
+          <li class="pile__card"><a class="pile__link" href="/projectlegaldoc" tabindex="-1"><img src="assets/img/home/legaldoc-6.webp" alt="" decoding="async"><span class="pile__label"><b>NAB</b> Legal document tool</span></a></li>
+          <li class="pile__card"><div class="pile__link"><img src="assets/img/home/nguyendang.webp" alt="" decoding="async"><span class="pile__label"><b>Nguyen Dang</b> Brand identity</span></div></li>
+          <li class="pile__card"><div class="pile__link"><img src="assets/img/home/emmaberton.webp" alt="" decoding="async"><span class="pile__label"><b>Emma Berton</b> Brand identity</span></div></li>
+        </ul>
+      </div>
     </section>
 
     <section class="who" aria-labelledby="who-h">
@@ -784,7 +797,10 @@
       }
       function update() {
         ticking = false;
-        var p = clamp(window.scrollY / (hero.offsetHeight * 0.75));
+        // The fade starts once the project pile is complete and the hero starts to scroll away.
+        var stage = hero.querySelector('.rhero__stage') || hero;
+        var past = parseFloat(getComputedStyle(stage).top || 0) - hero.getBoundingClientRect().top - (hero.offsetHeight - stage.offsetHeight);
+        var p = clamp(past / (stage.offsetHeight * 0.75));
         root.style.setProperty('--p', p.toFixed(3));
         root.classList.toggle('is-past-hero', p >= .535);
         var t = clamp(-wrap.getBoundingClientRect().top / range());
@@ -958,31 +974,64 @@
   })();
   </script>
   <script>
-  // Hero headline: one line across the top, sized to the full width. Where one line would be too
-  // small to read (phones), it breaks onto 2, 3 or 4 lines, each sized to the full width.
+  // Hero headline: centred, one size for every line. One line on wide screens; where one line
+  // would be too small to read (phones), two lines at the size that fits the longer of them.
   (function () {
     var hero = document.querySelector('.rhero'), fit = hero && hero.querySelector('.rhero__fit');
     if (!fit) return;
-    var layouts = [['Ro makes things suck less.'], ['Ro makes things', 'suck less.'], ['Ro makes', 'things', 'suck less.'], ['Ro makes', 'things', 'suck', 'less.']];
+    var layouts = [['Ro makes things suck less.'], ['Ro makes things', 'suck less.']];
     var MIN = 44, key = '';
     function render(lines, W) {
       fit.innerHTML = '';
-      var spans = lines.map(function (t) { var s = document.createElement('span'); s.className = 'rhero__line'; s.textContent = t; s.style.fontSize = '100px'; fit.appendChild(s); return s; });
-      var min = Infinity;
-      spans.forEach(function (s) { var px = 100 * W / s.scrollWidth; s.style.fontSize = px.toFixed(2) + 'px'; min = Math.min(min, px); });
-      return min;
+      fit.style.fontSize = '100px';
+      var widest = 0;
+      lines.forEach(function (t) { var s = document.createElement('span'); s.className = 'rhero__line'; s.textContent = t; fit.appendChild(s); widest = Math.max(widest, s.scrollWidth); });
+      var px = 100 * W / widest;
+      fit.style.fontSize = px.toFixed(2) + 'px';
+      return px;
     }
     function build() {
-      var cs = getComputedStyle(hero);
-      var W = hero.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var W = fit.clientWidth;
       if (W <= 0 || key === String(W)) return; key = String(W);
-      for (var i = 0; i < layouts.length; i++) if (render(layouts[i], W) >= MIN) break;
+      if (render(layouts[0], W) < MIN) render(layouts[1], W);
+      hero.style.setProperty('--fit-h', fit.offsetHeight + 'px');
     }
     function rebuild() { key = ''; build(); }
     build();
     if (document.fonts && document.fonts.load) document.fonts.load('700 100px "Neue Montreal Caps"').then(rebuild);
     if (window.ResizeObserver) new ResizeObserver(build).observe(hero);
     window.addEventListener('load', rebuild);
+  })();
+
+  // Project pile: the hero is pinned while the page scrolls through it. The first card sits in the
+  // middle from the start; each of the others rises from below and lands on top at its own slight
+  // angle. Everything follows the scroll position, so scrolling back up takes the cards off again.
+  (function () {
+    var hero = document.querySelector('.rhero'), stage = hero && hero.querySelector('.rhero__stage');
+    var cards = hero ? Array.prototype.slice.call(hero.querySelectorAll('.pile__card')) : [];
+    if (!stage || !cards.length) return;
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var rest = [[0, 0, -2], [14, -10, 4], [-16, 6, -6], [10, 12, 3], [-8, -14, 7], [18, 4, -4], [-12, 10, 5], [4, -6, -1]];
+    var ticking = false;
+    function ease(x) { return 1 - Math.pow(1 - x, 3); }
+    function update() {
+      ticking = false;
+      var travel = hero.offsetHeight - stage.offsetHeight;
+      var pinned = parseFloat(getComputedStyle(stage).top) - hero.getBoundingClientRect().top;
+      var t = travel > 0 ? Math.max(0, Math.min(1, pinned / travel)) : 1;
+      var drop = stage.offsetHeight;
+      cards.forEach(function (c, i) {
+        var r = rest[i % rest.length];
+        var k = i === 0 || still ? 1 : Math.max(0, Math.min(1, t * (cards.length - 1) * 1.15 - (i - 1)));
+        var e = ease(k);
+        c.style.transform = 'translate(' + r[0] + 'px,' + (r[1] + (1 - e) * drop) + 'px) rotate(' + (r[2] + (1 - e) * 14 * (i % 2 ? 1 : -1)) + 'deg)';
+        c.style.visibility = k > 0 ? 'visible' : 'hidden';
+      });
+    }
+    function queue() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
   })();
   </script>
   <script src="assets/site.js?v=9" defer></script>

@@ -85,6 +85,26 @@
 
 /* The pile fills the space under the headline; every card is the same square, centred. */
 .pile { flex: 1; position: relative; margin: 0; padding: 0; list-style: none; container-type: size; }
+/* The ;) behind the pile, shown once the last card has landed. */
+.pile::before {
+  content: "; )";
+  word-spacing: calc(min(42cqh, 46cqw, 240px) * 1.05);   /* the ; and ) sit either side of the pile */
+  white-space: nowrap;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: "Neue Montreal Caps", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: min(80cqh, 40cqw);
+  line-height: 1;
+  color: color-mix(in srgb, var(--hero-ink) calc((1 - var(--ink-step)) * 100%), var(--flip-ink));
+  opacity: 0;
+  transform: scale(.9);
+  transition: opacity .35s ease, transform .35s ease;
+  pointer-events: none;
+}
+.is-wink .pile::before { opacity: 1; transform: none; }
 .pile__card {
   position: absolute;
   left: 50%; top: 50%;

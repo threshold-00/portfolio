@@ -94,7 +94,7 @@
   margin-top: calc(min(84cqh, 80cqw, 460px) / -2);
   will-change: transform;
 }
-.pile__link { display: block; width: 100%; height: 100%; position: relative; overflow: hidden; background: var(--tile-bg); box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 18px 40px -12px rgba(0, 0, 0, .35); color: inherit; text-decoration: none; }
+.pile__link { display: block; width: 100%; height: 100%; position: relative; overflow: hidden; background: var(--tile-bg); color: inherit; text-decoration: none; }
 .pile__link img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .pile__label {
   position: absolute; left: 12px; bottom: 12px;

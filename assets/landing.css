@@ -88,10 +88,10 @@
 .pile__card {
   position: absolute;
   left: 50%; top: 50%;
-  width: min(84cqh, 80cqw, 460px);
+  width: min(42cqh, 46cqw, 240px);
   aspect-ratio: 1;
-  margin-left: calc(min(84cqh, 80cqw, 460px) / -2);
-  margin-top: calc(min(84cqh, 80cqw, 460px) / -2);
+  margin-left: calc(min(42cqh, 46cqw, 240px) / -2);
+  margin-top: calc(min(42cqh, 46cqw, 240px) / -2);
   will-change: transform;
 }
 .pile__link { display: block; width: 100%; height: 100%; position: relative; overflow: hidden; background: var(--tile-bg); color: inherit; text-decoration: none; }

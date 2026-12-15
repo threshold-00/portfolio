@@ -35,7 +35,7 @@
   <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css?v=92">
-  <link rel="stylesheet" href="assets/landing.css?v=64">
+  <link rel="stylesheet" href="assets/landing.css?v=65">
 </head>
 <body>
   <header class="nav">
@@ -958,42 +958,29 @@
   })();
   </script>
   <script>
-  // Hero headline fills the hero: try the words on 2, 3 or 4 lines, size every line to the full
-  // width, keep the layout whose height is closest to the hero's, then stretch it to fill exactly.
+  // Hero headline: one line across the top, sized to the full width. Where one line would be too
+  // small to read (phones), it breaks onto 2, 3 or 4 lines, each sized to the full width.
   (function () {
     var hero = document.querySelector('.rhero'), fit = hero && hero.querySelector('.rhero__fit');
     if (!fit) return;
-    var layouts = [['Ro makes things', 'suck less.'], ['Ro makes', 'things', 'suck less.'], ['Ro makes', 'things', 'suck', 'less.']];
-    var key = '';
-    function render(lines) {
+    var layouts = [['Ro makes things suck less.'], ['Ro makes things', 'suck less.'], ['Ro makes', 'things', 'suck less.'], ['Ro makes', 'things', 'suck', 'less.']];
+    var MIN = 44, key = '';
+    function render(lines, W) {
       fit.innerHTML = '';
-      lines.forEach(function (t) { var s = document.createElement('span'); s.className = 'rhero__line'; s.textContent = t; fit.appendChild(s); });
-      return Array.prototype.slice.call(fit.children);
-    }
-    function size(spans, W) {
-      spans.forEach(function (s) { s.style.fontSize = '100px'; });
-      spans.forEach(function (s) { s.style.fontSize = (100 * W / s.scrollWidth).toFixed(2) + 'px'; });
+      var spans = lines.map(function (t) { var s = document.createElement('span'); s.className = 'rhero__line'; s.textContent = t; s.style.fontSize = '100px'; fit.appendChild(s); return s; });
+      var min = Infinity;
+      spans.forEach(function (s) { var px = 100 * W / s.scrollWidth; s.style.fontSize = px.toFixed(2) + 'px'; min = Math.min(min, px); });
+      return min;
     }
     function build() {
       var cs = getComputedStyle(hero);
       var W = hero.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      var H = hero.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-      if (W <= 0 || H <= 0) return;
-      if (key === W + 'x' + H) return; key = W + 'x' + H;
-      fit.style.transform = 'translateY(-50%)';
-      var best = null;
-      layouts.forEach(function (lines, i) {
-        size(render(lines), W);
-        var miss = Math.abs(Math.log(H / fit.offsetHeight));
-        if (!best || miss < best.miss) best = { i: i, miss: miss };
-      });
-      size(render(layouts[best.i]), W);
-      var k = Math.max(.6, Math.min(1.6, H / fit.offsetHeight));
-      fit.style.transform = 'translateY(-50%) scaleY(' + k.toFixed(3) + ')';
+      if (W <= 0 || key === String(W)) return; key = String(W);
+      for (var i = 0; i < layouts.length; i++) if (render(layouts[i], W) >= MIN) break;
     }
     function rebuild() { key = ''; build(); }
     build();
-    if (document.fonts && document.fonts.load) document.fonts.load('100px Anton').then(rebuild);
+    if (document.fonts && document.fonts.load) document.fonts.load('700 100px "Neue Montreal Caps"').then(rebuild);
     if (window.ResizeObserver) new ResizeObserver(build).observe(hero);
     window.addEventListener('load', rebuild);
   })();

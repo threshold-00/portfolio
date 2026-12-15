@@ -55,23 +55,21 @@
   background: color-mix(in srgb, var(--hero-bg) calc((1 - var(--p)) * 100%), var(--paper));
   color: var(--red-ink);
 }
-/* Headline fills the hero: Anton (SIL Open Font License, assets/fonts/Anton-OFL.txt), every line
-   sized to the full width and the block stretched to the hero's height by the script in index.html. */
-@font-face { font-family: "Anton"; font-weight: 400; font-display: swap; src: url("fonts/anton.woff2") format("woff2"); }
+/* Headline: one line across the top in Neue Montreal Bold (Pangram Pangram), sized to the full width
+   by the script in index.html. The font file holds only capitals, full stop and space. */
+@font-face { font-family: "Neue Montreal Caps"; font-weight: 700; font-display: swap; src: url("fonts/neue-montreal-bold-caps.woff2") format("woff2"); }
 .rhero { padding: var(--gutter); place-items: stretch; }
 .rhero__fit {
   position: absolute;
   left: var(--gutter);
   right: var(--gutter);
-  top: 50%;
-  transform: translateY(-50%);
+  top: calc(var(--gutter) * 1.5);
   display: flex;
   flex-direction: column;
   gap: clamp(4px, .9vw, 14px);
-  transform-origin: center;
-  font-family: "Anton", "Impact", "Haettenschweiler", "Arial Narrow Bold", sans-serif;
-  font-weight: 400;
-  font-size: 14vw;
+  font-family: "Neue Montreal Caps", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: 5.5vw;
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;

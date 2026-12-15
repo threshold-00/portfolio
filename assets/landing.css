@@ -9,10 +9,6 @@
   --hero-bg: #fff;
   --nav-start: #fff;            /* nav before the hero fades */
   --nav-start-ink: #000;
-  --ticker-paper: #f3f0e8;
-  --ticker-edge: rgba(0, 0, 0, .16);
-  --ticker-ink: #000;
-  --ticker-shadow: rgba(0, 0, 0, .25);
   --intro-fade: rgba(0, 0, 0, .78);
   --intro-cap: #fff;
   --tile-bg: #161616;          /* logo tiles stay dark in both themes so white logos read */
@@ -49,63 +45,85 @@
 .nav .theme-toggle { transition: opacity .3s ease, color .3s ease; color: var(--nav-ink); border-color: var(--nav-ink); background: transparent; }
 .nav__cta .icon--arrow { margin-left: 2px; }
 
-/* Hero */
+/* Hero: tall, so the page scrolls through the project pile while the stage below stays pinned. */
 .rhero {
   position: relative;
-  display: grid;
-  place-items: center;
-  min-height: max(560px, 100svh - 45px);   /* fills the whole first screen under the nav */
-  overflow: hidden;
+  height: calc(max(560px, 100svh - 45px) + 260vh);
   background: color-mix(in srgb, var(--hero-bg) calc((1 - var(--p)) * 100%), var(--paper));
   color: var(--red-ink);
 }
-.rhero__letters {
-  display: flex;
-  align-items: flex-start;
-  width: min(879px, 72vw);
-  margin-top: -6%;
-}
-.rhero__letters img { display: block; height: auto; }
-.rhero__rw { width: 45.9%; position: relative; }
-.rhero__r { width: 100%; position: relative; z-index: 1; }
-/* The band threads through the hole of the R: under the stem (132 of 403 wide), visible in the hole, over the bowl. */
-.rhero__r-l { position: absolute; inset: 0; width: 100%; z-index: 3; clip-path: inset(0 67.25% 0 0); }
-.rhero__o { width: 52.2%; margin-left: 1.9%; position: relative; }
-.rhero__o img { width: 100%; }
-/* The band weaves through the O: it passes under the left half and over the right half. */
-.rhero__o-l { position: absolute; inset: 0; z-index: 3; clip-path: inset(0 50% 0 0); }
-.rhero__o-r { position: relative; z-index: 1; }
+/* Headline in Neue Montreal Bold (Pangram Pangram), centred, one size for every line, sized by the
+   script in index.html. The font file holds only capitals, full stop and space. */
+@font-face { font-family: "Neue Montreal Caps"; font-weight: 700; font-display: swap; src: url("fonts/neue-montreal-bold-caps.woff2") format("woff2"); }
 
-.rhero__ticker {
+.rhero__stage {
+  position: sticky;
+  top: 45px;
+  height: max(560px, 100svh - 45px);
+  overflow: hidden;
+  padding: calc(var(--gutter) * 1.5) var(--gutter) var(--gutter);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 3vh, 40px);
+}
+.rhero__fit {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .14em;
+  text-align: center;
+  font-family: "Neue Montreal Caps", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: 5.5vw;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--hero-ink) calc((1 - var(--ink-step)) * 100%), var(--flip-ink));
+}
+.rhero__line { font-family: inherit; display: block; width: max-content; text-box: trim-both cap alphabetic; }
+
+/* The pile fills the space under the headline; every card is the same square, centred. */
+.pile { flex: 1; position: relative; margin: 0; padding: 0; list-style: none; container-type: size; }
+/* The ;) under the pile, centred behind the cards, shown once the last card has landed. */
+.pile::before {
+  content: ";)";
+  white-space: nowrap;
   position: absolute;
   inset: 0;
-  z-index: 2;
+  display: grid;
+  place-items: center;
+  font-family: "Neue Montreal Caps", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-size: calc(min(42cqh, 46cqw, 240px) * .3);   /* small, so the pile hides it until the cards are gone */
+  line-height: 1;
+  color: color-mix(in srgb, var(--hero-ink) calc((1 - var(--ink-step)) * 100%), var(--flip-ink));
   pointer-events: none;
-  color: var(--ticker-ink);
 }
-/* The curve is drawn in CSS pixels by the ribbon script, from where the letters actually sit. */
-.rhero__ticker svg { display: block; width: 100%; height: 100%; overflow: visible; font-size: 25px; }
-.rhero__ribbon { fill: none; stroke: var(--ticker-paper); stroke-width: 44; }
-.rhero__ribbon-shadow { fill: none; stroke: var(--ticker-shadow); stroke-width: 44; }
-/* Off-white band: a hairline edge keeps it defined on the white hero. */
-.rhero__ribbon-edge { fill: none; stroke: var(--ticker-edge); stroke-width: 46; }
-.rhero__ribbon-text { fill: currentColor; font-family: var(--font); font-size: 1em; text-transform: uppercase; }
-
-.rhero__tag {
+.pile__card {
   position: absolute;
-  left: 0; right: 0;
-  bottom: clamp(32px, 9%, 72px);
-  z-index: 4;
+  left: 50%; top: 50%;
+  width: min(42cqh, 46cqw, 240px);
+  aspect-ratio: 1;
+  margin-left: calc(min(42cqh, 46cqw, 240px) / -2);
+  margin-top: calc(min(42cqh, 46cqw, 240px) / -2);
+  will-change: transform;
+}
+.pile__link { display: block; width: 100%; height: 100%; position: relative; overflow: hidden; background: var(--tile-bg); color: inherit; text-decoration: none; }
+.pile__link img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* The caption names the card on top of the pile: Neue Montreal Regular capitals, centred at the bottom. */
+@font-face { font-family: "Neue Montreal Caps"; font-weight: 400; font-display: swap; src: url("fonts/neue-montreal-regular-caps.woff2") format("woff2"); }
+.pile__caption {
+  flex: none;
   margin: 0;
+  min-height: 1.25em;
   text-align: center;
-  font-size: 24px;
-  line-height: 30px;
-  font-weight: 700;
-  letter-spacing: 0;
+  font-family: "Neue Montreal Caps", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.25;
   text-transform: uppercase;
   color: color-mix(in srgb, var(--hero-ink) calc((1 - var(--ink-step)) * 100%), var(--flip-ink));
-  padding: 0 var(--gutter);
-  text-wrap: balance;
 }
 
 /* Intro: scrolling flips the highlighted word and the project beside it. */
@@ -324,7 +342,6 @@ body, button { word-spacing: .08em; }   /* Display Pro's word space is tight at 
   .praise { grid-template-columns: 1fr; padding: 67px 0 67px var(--gutter); gap: 28px; }
   .praise__window::before, .praise__window::after { width: 48px; }
   .slack { width: 300px; }
-  .rhero__letters { width: 84vw; }
   .proof__logos li { width: 150px; height: 84px; }
   .proof__window::before, .proof__window::after { width: 48px; }
 }
@@ -350,7 +367,6 @@ body *, body *::before, body *::after { letter-spacing: 0 !important; }
 /* Once the visitor picks light or dark, the hero and nav follow it (they open white either way). */
 .is-themed { --hero-bg: var(--paper); --nav-start: var(--paper); --nav-start-ink: var(--ink); --hero-ink: var(--ink); }
 .is-themed .rhero { color: var(--ink); }
-.is-themed .rhero__letters img { filter: var(--logo-filter); }
 
 /* RealDays thumbnail: the site's hero with its video playing behind the headline. */
 .card__media--realdays { --media-bg: #000; container-type: inline-size; }
@@ -491,3 +507,6 @@ body *, body *::before, body *::after { letter-spacing: 0 !important; }
 .nav .theme-toggle .theme-toggle__label { display: none; }
 .nav .theme-toggle:hover { background: transparent; border-color: transparent; color: var(--nav-ink); opacity: .6; }
 .nav .theme-toggle svg { width: 22px; height: 22px; }
+
+/* Ro, 15 Dec 2026: no green dot on phones (comes after the nav rules above). */
+@media (max-width: 480px) { .nav .nav__status { display: none; } }

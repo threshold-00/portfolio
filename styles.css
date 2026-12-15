@@ -229,9 +229,9 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 600px) {
   .nav__status { gap: 6px; font-size: 14px; }
 }
-/* Small phones: the words step aside so the nav fits; the dot stays beside
-   Let's chat and screen readers still hear "Available now". */
+/* Small phones: the status (dot and words) is hidden so the nav fits. */
 @media (max-width: 480px) {
+  .nav .nav__status { display: none; }   /* Ro, 15 Dec 2026: no green dot on phones */
   .nav__links { gap: 12px; }
   .nav__end { gap: 12px; }
   .nav__status-text {

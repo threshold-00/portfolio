@@ -34,8 +34,8 @@
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=92">
-  <link rel="stylesheet" href="assets/landing.css?v=63">
+  <link rel="stylesheet" href="styles.css?v=93">
+  <link rel="stylesheet" href="assets/landing.css?v=73">
 </head>
 <body>
   <header class="nav">
@@ -57,15 +57,21 @@
   <main>
     <section class="rhero" aria-labelledby="rhero-h">
       <h1 id="rhero-h" class="visually-hidden">Ro makes things suck less.</h1>
-      <div class="rhero__letters" aria-hidden="true">
-        <div class="rhero__rw"><img class="rhero__r" src="assets/img/new/ro-r.svg" alt=""><img class="rhero__r-l" src="assets/img/new/ro-r.svg" alt=""></div>
-        <div class="rhero__o">
-          <img class="rhero__o-r" src="assets/img/new/ro-o.svg" alt="">
-          <img class="rhero__o-l" src="assets/img/new/ro-o.svg" alt="">
-        </div>
+      <div class="rhero__stage">
+        <div class="rhero__fit" aria-hidden="true"><span class="rhero__line">Ro makes things suck less.</span></div>
+        <!-- Eight projects pile up as the page scrolls, and come off again on the way back up. The same work is listed under Work, so the pile is hidden from screen readers. -->
+        <ul class="pile" aria-hidden="true">
+          <li class="pile__card" data-caption="Afterpay, CRO program"><a class="pile__link" href="/projectafterpayb2b" tabindex="-1"><img src="assets/img/home/afterpay-3.webp" alt="" decoding="async"></a></li>
+          <li class="pile__card" data-caption="Deliveroo, social ads"><div class="pile__link"><img src="assets/img/home/deliveroo.webp" alt="" decoding="async"></div></li>
+          <li class="pile__card" data-caption="NorthEx, brand identity"><a class="pile__link" href="/projectnorthex" tabindex="-1"><img src="assets/img/home/northex.webp" alt="" decoding="async"></a></li>
+          <li class="pile__card" data-caption="SAF3, crypto custody MVP"><a class="pile__link" href="/projectsaf3" tabindex="-1"><img src="assets/img/home/saf3-2.webp" alt="" decoding="async"></a></li>
+          <li class="pile__card" data-caption="Axis Meats, brand identity"><div class="pile__link"><img src="assets/img/home/axismeats.webp" alt="" decoding="async"></div></li>
+          <li class="pile__card" data-caption="Nod, app concept"><a class="pile__link" href="/projectnod" tabindex="-1"><img src="assets/img/home/nod-3.webp" alt="" decoding="async"></a></li>
+          <li class="pile__card" data-caption="Nguyen Dang Photography, brand identity"><div class="pile__link"><img src="assets/img/home/nguyendang.webp" alt="" decoding="async"></div></li>
+          <li class="pile__card" data-caption="Emma Berton, brand identity"><div class="pile__link"><img src="assets/img/home/emmaberton.webp" alt="" decoding="async"></div></li>
+        </ul>
+        <p class="pile__caption" aria-hidden="true"></p>
       </div>
-      <div class="rhero__ticker" role="img" aria-label="Strategic design, AI engine setup, product and web optimisation, startup consulting"><svg aria-hidden="true" focusable="false"><defs><path id="ribbon" d="M -200 300 L 1800 300"/></defs><use href="#ribbon" class="rhero__ribbon-shadow" transform="translate(0 13)"/><use href="#ribbon" class="rhero__ribbon-edge"/><use href="#ribbon" class="rhero__ribbon"/><text class="rhero__ribbon-text" dy="9" xml:space="preserve"><textPath href="#ribbon" startOffset="0">Strategic design   👩🏻‍💻   AI engine setup   🤖   Product and web optimisation   📈   Startup consulting   🚀   Strategic design   👩🏻‍💻   AI engine setup   🤖   Product and web optimisation   📈   Startup consulting   🚀   Strategic design   👩🏻‍💻   AI engine setup   🤖   Product and web optimisation   📈   Startup consulting   🚀   Strategic design   👩🏻‍💻   AI engine setup   🤖   Product and web optimisation   📈   Startup consulting   🚀   <animate attributeName="startOffset" from="0" to="-900" dur="16s" repeatCount="indefinite"/></textPath></text><text class="rhero__ribbon-text" id="ribbon-measure" visibility="hidden" xml:space="preserve">Strategic design   👩🏻‍💻   AI engine setup   🤖   Product and web optimisation   📈   Startup consulting   🚀   </text></svg></div>
-      <p class="rhero__tag" aria-hidden="true"><span>Ro makes things suck less.</span></p>
     </section>
 
     <section class="who" aria-labelledby="who-h">
@@ -792,7 +798,10 @@
       }
       function update() {
         ticking = false;
-        var p = clamp(window.scrollY / (hero.offsetHeight * 0.75));
+        // The fade starts once the project pile is complete and the hero starts to scroll away.
+        var stage = hero.querySelector('.rhero__stage') || hero;
+        var past = parseFloat(getComputedStyle(stage).top || 0) - hero.getBoundingClientRect().top - (hero.offsetHeight - stage.offsetHeight);
+        var p = clamp(past / (stage.offsetHeight * 0.75));
         root.style.setProperty('--p', p.toFixed(3));
         root.classList.toggle('is-past-hero', p >= .535);
         var t = clamp(-wrap.getBoundingClientRect().top / range());
@@ -966,56 +975,69 @@
   })();
   </script>
   <script>
-  // Ribbon ticker: text runs along a wavy band that threads through the hole of the R (under the
-  // stem, over the bowl) and through the O. The curve is drawn from where the letters sit, so it
-  // fits at every width. One set of words is measured, repeated to cover the curve, and looped by one set.
+  // Hero headline: centred, one size for every line. One line on wide screens; where one line
+  // would be too small to read (phones), two lines at the size that fits the longer of them.
   (function () {
-    var box = document.querySelector('.rhero__ticker');
-    var svg = box && box.querySelector('svg');
-    if (!svg) return;
-    var tp = svg.querySelector('textPath'), anim = tp.querySelector('animate'), meas = svg.querySelector('#ribbon-measure'), path = svg.querySelector('#ribbon');
-    var band = svg.querySelector('.rhero__ribbon'), edge = svg.querySelector('.rhero__ribbon-edge'), shade = svg.querySelector('.rhero__ribbon-shadow'), text = tp.parentNode;
-    var rImg = document.querySelector('.rhero__r'), oImg = document.querySelector('.rhero__o-r');
-    var one = meas.textContent;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) anim.remove();
-    function build() {
-      var h = box.getBoundingClientRect(), r = rImg.getBoundingClientRect(), o = oImg.getBoundingClientRect();
-      if (!r.height || !o.height) return;
-      var rx = r.left - h.left, ry = r.top - h.top, rw = r.width, rh = r.height;
-      var ox = o.left - h.left, oy = o.top - h.top, ow = o.width, oh = o.height;
-      // The hole of the R runs 132 to 262 across (of 403) and 103.6 to 200.3 down (of 452).
-      var holeH = rh * (96.7 / 452);
-      var t = Math.max(26, Math.min(44, holeH * 0.55)), k = t / 44, drop = 13 * k;
-      var cy = ry + rh * (152 / 452) - drop / 2;
-      // One smooth wave: its crest runs through the hole of the R, its trough through the O.
-      var xc = rx + rw * (197 / 403), xt = ox + ow * 0.5, L = xt - xc;
-      var yt = oy + oh * 0.64, mid = (cy + yt) / 2, amp = (yt - cy) / 2;
-      function y(x) { return mid - amp * Math.cos(Math.PI * (x - xc) / L); }
-      var step = 24, x0 = -200, x1 = h.width + 200, pts = [];
-      for (var x = x0; x < x1 + step; x += step) pts.push([x, y(x)]);
-      // Catmull-Rom through the samples, written as cubic Beziers.
-      var d = 'M ' + pts[0][0] + ' ' + pts[0][1].toFixed(1);
-      for (var i = 0; i < pts.length - 1; i++) {
-        var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
-        d += ' C ' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + ' ' + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + ' ' + p2[0] + ' ' + p2[1].toFixed(1);
-      }
-      path.setAttribute('d', d);
-      band.style.strokeWidth = shade.style.strokeWidth = t; edge.style.strokeWidth = t + 2;
-      shade.setAttribute('transform', 'translate(0 ' + drop.toFixed(1) + ')');
-      svg.style.fontSize = (25 * k).toFixed(1) + 'px';
-      text.setAttribute('dy', (9 * k).toFixed(1));
-      var setW = meas.getComputedTextLength();
-      if (!setW) return;
-      var n = Math.ceil((path.getTotalLength() + setW) / setW) + 1;
-      tp.firstChild.nodeValue = new Array(n + 1).join(one);
-      anim.setAttribute('to', String(-setW));
-      anim.setAttribute('dur', (setW / (55 * k)).toFixed(2) + 's');
+    var hero = document.querySelector('.rhero'), fit = hero && hero.querySelector('.rhero__fit');
+    if (!fit) return;
+    var layouts = [['Ro makes things suck less.'], ['Ro makes things', 'suck less.']];
+    var MIN = 44, key = '';
+    function render(lines, W) {
+      fit.innerHTML = '';
+      fit.style.fontSize = '100px';
+      var widest = 0;
+      lines.forEach(function (t) { var s = document.createElement('span'); s.className = 'rhero__line'; s.textContent = t; fit.appendChild(s); widest = Math.max(widest, s.scrollWidth); });
+      var px = 100 * W / widest;
+      fit.style.fontSize = px.toFixed(2) + 'px';
+      return px;
     }
+    function build() {
+      var W = fit.clientWidth;
+      if (W <= 0 || key === String(W)) return; key = String(W);
+      if (render(layouts[0], W) < MIN) render(layouts[1], W);
+      hero.style.setProperty('--fit-h', fit.offsetHeight + 'px');
+    }
+    function rebuild() { key = ''; build(); }
     build();
-    if (window.ResizeObserver) new ResizeObserver(build).observe(document.querySelector('.rhero__letters'));
-    window.addEventListener('load', build);
-    window.addEventListener('resize', build);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+    if (document.fonts && document.fonts.load) document.fonts.load('700 100px "Neue Montreal Caps"').then(rebuild);
+    if (window.ResizeObserver) new ResizeObserver(build).observe(hero);
+    window.addEventListener('load', rebuild);
+  })();
+
+  // Project pile: the hero is pinned while the page scrolls through it. All the cards start piled
+  // up; as the page scrolls, they come off the top one at a time, sliding down and away, until the
+  // ;) behind them shows. Everything follows the scroll position, so scrolling back up piles them on again.
+  (function () {
+    var hero = document.querySelector('.rhero'), stage = hero && hero.querySelector('.rhero__stage');
+    var cards = hero ? Array.prototype.slice.call(hero.querySelectorAll('.pile__card')) : [];
+    if (!stage || !cards.length) return;
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var caption = stage.querySelector('.pile__caption');
+    var rest = [[0, 0, -2], [7, -5, 4], [-8, 3, -6], [5, 6, 3], [-4, -7, 7], [9, 2, -4], [-6, 5, 5], [2, -3, -1]];
+    var N = cards.length, ticking = false;
+    cards.forEach(function (c, i) { c.style.zIndex = N - i; });
+    function ease(x) { return x * x * x; }
+    function update() {
+      ticking = false;
+      var travel = hero.offsetHeight - stage.offsetHeight;
+      var pinned = parseFloat(getComputedStyle(stage).top) - hero.getBoundingClientRect().top;
+      var t = travel > 0 ? Math.max(0, Math.min(1, pinned / travel)) : 1;
+      var drop = stage.offsetHeight, top = null;
+      cards.forEach(function (c, i) {
+        var r = rest[i % rest.length];
+        var k = still ? 0 : Math.max(0, Math.min(1, t * N * 1.12 - i));
+        var e = ease(k);
+        c.style.transform = 'translate(' + r[0] + 'px,' + (r[1] + e * drop) + 'px) rotate(' + (r[2] + e * 14 * (i % 2 ? 1 : -1)) + 'deg)';
+        c.style.visibility = k < 1 ? 'visible' : 'hidden';
+        if (!top && k < .5) top = c;
+      });
+      var text = top ? top.dataset.caption : '';
+      if (caption && caption.textContent !== text) caption.textContent = text;
+    }
+    function queue() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
   })();
   </script>
   <script src="assets/site.js?v=9" defer></script>

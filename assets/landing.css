@@ -181,7 +181,7 @@
 .intro__slide.is-on { opacity: 1; visibility: visible; }
 .intro__slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .intro__slide--fit { background: var(--tile-bg); }
-.intro__slide--fit[data-slide="2"] { background: #000; }   /* matches the black edges of the CRO artwork */
+.intro__slide--fit[data-slide="0"], .intro__slide--fit[data-slide="2"] { background: #000; }   /* matches the black edges of the NorthEx motif and CRO artwork */
 .intro__slide--fit img { inset: 0 0 112px; height: calc(100% - 112px); object-fit: contain; }
 .intro__slide--fit::after { display: none; }
 .intro__slide::after {

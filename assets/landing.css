@@ -9,10 +9,6 @@
   --hero-bg: #fff;
   --nav-start: #fff;            /* nav before the hero fades */
   --nav-start-ink: #000;
-  --ticker-paper: #f3f0e8;
-  --ticker-edge: rgba(0, 0, 0, .16);
-  --ticker-ink: #000;
-  --ticker-shadow: rgba(0, 0, 0, .25);
   --intro-fade: rgba(0, 0, 0, .78);
   --intro-cap: #fff;
   --tile-bg: #161616;          /* logo tiles stay dark in both themes so white logos read */
@@ -59,54 +55,29 @@
   background: color-mix(in srgb, var(--hero-bg) calc((1 - var(--p)) * 100%), var(--paper));
   color: var(--red-ink);
 }
-.rhero__letters {
+/* Headline fills the hero: Anton (SIL Open Font License, assets/fonts/Anton-OFL.txt), every line
+   sized to the full width and the block stretched to the hero's height by the script in index.html. */
+@font-face { font-family: "Anton"; font-weight: 400; font-display: swap; src: url("fonts/anton.woff2") format("woff2"); }
+.rhero { padding: var(--gutter); place-items: stretch; }
+.rhero__fit {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  top: 50%;
+  transform: translateY(-50%);
   display: flex;
-  align-items: flex-start;
-  width: min(879px, 72vw);
-  margin-top: -6%;
-}
-.rhero__letters img { display: block; height: auto; }
-.rhero__rw { width: 45.9%; position: relative; }
-.rhero__r { width: 100%; position: relative; z-index: 1; }
-/* The band threads through the hole of the R: under the stem (132 of 403 wide), visible in the hole, over the bowl. */
-.rhero__r-l { position: absolute; inset: 0; width: 100%; z-index: 3; clip-path: inset(0 67.25% 0 0); }
-.rhero__o { width: 52.2%; margin-left: 1.9%; position: relative; }
-.rhero__o img { width: 100%; }
-/* The band weaves through the O: it passes under the left half and over the right half. */
-.rhero__o-l { position: absolute; inset: 0; z-index: 3; clip-path: inset(0 50% 0 0); }
-.rhero__o-r { position: relative; z-index: 1; }
-
-.rhero__ticker {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  color: var(--ticker-ink);
-}
-/* The curve is drawn in CSS pixels by the ribbon script, from where the letters actually sit. */
-.rhero__ticker svg { display: block; width: 100%; height: 100%; overflow: visible; font-size: 25px; }
-.rhero__ribbon { fill: none; stroke: var(--ticker-paper); stroke-width: 44; }
-.rhero__ribbon-shadow { fill: none; stroke: var(--ticker-shadow); stroke-width: 44; }
-/* Off-white band: a hairline edge keeps it defined on the white hero. */
-.rhero__ribbon-edge { fill: none; stroke: var(--ticker-edge); stroke-width: 46; }
-.rhero__ribbon-text { fill: currentColor; font-family: var(--font); font-size: 1em; text-transform: uppercase; }
-
-.rhero__tag {
-  position: absolute;
-  left: 0; right: 0;
-  bottom: clamp(32px, 9%, 72px);
-  z-index: 4;
-  margin: 0;
-  text-align: center;
-  font-size: 24px;
-  line-height: 30px;
-  font-weight: 700;
-  letter-spacing: 0;
+  flex-direction: column;
+  gap: clamp(4px, .9vw, 14px);
+  transform-origin: center;
+  font-family: "Anton", "Impact", "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+  font-weight: 400;
+  font-size: 14vw;
+  line-height: 1;
   text-transform: uppercase;
+  white-space: nowrap;
   color: color-mix(in srgb, var(--hero-ink) calc((1 - var(--ink-step)) * 100%), var(--flip-ink));
-  padding: 0 var(--gutter);
-  text-wrap: balance;
 }
+.rhero__line { font-family: inherit; display: block; width: max-content; text-box: trim-both cap alphabetic; }
 
 /* Intro: scrolling flips the highlighted word and the project beside it. */
 .intro-scroll { position: relative; height: 250vh; }
@@ -324,7 +295,6 @@ body, button { word-spacing: .08em; }   /* Display Pro's word space is tight at 
   .praise { grid-template-columns: 1fr; padding: 67px 0 67px var(--gutter); gap: 28px; }
   .praise__window::before, .praise__window::after { width: 48px; }
   .slack { width: 300px; }
-  .rhero__letters { width: 84vw; }
   .proof__logos li { width: 150px; height: 84px; }
   .proof__window::before, .proof__window::after { width: 48px; }
 }
@@ -350,7 +320,6 @@ body *, body *::before, body *::after { letter-spacing: 0 !important; }
 /* Once the visitor picks light or dark, the hero and nav follow it (they open white either way). */
 .is-themed { --hero-bg: var(--paper); --nav-start: var(--paper); --nav-start-ink: var(--ink); --hero-ink: var(--ink); }
 .is-themed .rhero { color: var(--ink); }
-.is-themed .rhero__letters img { filter: var(--logo-filter); }
 
 /* RealDays thumbnail: the site's hero with its video playing behind the headline. */
 .card__media--realdays { --media-bg: #000; container-type: inline-size; }

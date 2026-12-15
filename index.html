@@ -35,7 +35,7 @@
   <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css?v=92">
-  <link rel="stylesheet" href="assets/landing.css?v=63">
+  <link rel="stylesheet" href="assets/landing.css?v=64">
 </head>
 <body>
   <header class="nav">
@@ -57,15 +57,7 @@
   <main>
     <section class="rhero" aria-labelledby="rhero-h">
       <h1 id="rhero-h" class="visually-hidden">Ro makes things suck less.</h1>
-      <div class="rhero__letters" aria-hidden="true">
-        <div class="rhero__rw"><img class="rhero__r" src="assets/img/new/ro-r.svg" alt=""><img class="rhero__r-l" src="assets/img/new/ro-r.svg" alt=""></div>
-        <div class="rhero__o">
-          <img class="rhero__o-r" src="assets/img/new/ro-o.svg" alt="">
-          <img class="rhero__o-l" src="assets/img/new/ro-o.svg" alt="">
-        </div>
-      </div>
-      <div class="rhero__ticker" role="img" aria-label="Strategic design, AI engine setup, product and web optimisation, startup consulting"><svg aria-hidden="true" focusable="false"><defs><path id="ribbon" d="M -200 300 L 1800 300"/></defs><use href="#ribbon" class="rhero__ribbon-shadow" transform="translate(0 13)"/><use href="#ribbon" class="rhero__ribbon-edge"/><use href="#ribbon" class="rhero__ribbon"/><text class="rhero__ribbon-text" dy="9" xml:space="preserve"><textPath href="#ribbon" startOffset="0">Strategic design   👩🏻‍💻   AI engine setup   🤖   Product and web optimisation   📈   Startup consulting   🚀   Strategic design   👩🏻‍💻   AI engine setup   🤖   Product and web optimisation   📈   Startup consulting   🚀   Strategic design   👩🏻‍💻   AI engine setup   🤖   Product and web optimisation   📈   Startup consulting   🚀   Strategic design   👩🏻‍💻   AI engine setup   🤖   Product and web optimisation   📈   Startup consulting   🚀   <animate attributeName="startOffset" from="0" to="-900" dur="16s" repeatCount="indefinite"/></textPath></text><text class="rhero__ribbon-text" id="ribbon-measure" visibility="hidden" xml:space="preserve">Strategic design   👩🏻‍💻   AI engine setup   🤖   Product and web optimisation   📈   Startup consulting   🚀   </text></svg></div>
-      <p class="rhero__tag" aria-hidden="true"><span>Ro makes things suck less.</span></p>
+      <div class="rhero__fit" aria-hidden="true"><span class="rhero__line">Ro makes</span><span class="rhero__line">things</span><span class="rhero__line">suck less.</span></div>
     </section>
 
     <section class="who" aria-labelledby="who-h">
@@ -966,56 +958,44 @@
   })();
   </script>
   <script>
-  // Ribbon ticker: text runs along a wavy band that threads through the hole of the R (under the
-  // stem, over the bowl) and through the O. The curve is drawn from where the letters sit, so it
-  // fits at every width. One set of words is measured, repeated to cover the curve, and looped by one set.
+  // Hero headline fills the hero: try the words on 2, 3 or 4 lines, size every line to the full
+  // width, keep the layout whose height is closest to the hero's, then stretch it to fill exactly.
   (function () {
-    var box = document.querySelector('.rhero__ticker');
-    var svg = box && box.querySelector('svg');
-    if (!svg) return;
-    var tp = svg.querySelector('textPath'), anim = tp.querySelector('animate'), meas = svg.querySelector('#ribbon-measure'), path = svg.querySelector('#ribbon');
-    var band = svg.querySelector('.rhero__ribbon'), edge = svg.querySelector('.rhero__ribbon-edge'), shade = svg.querySelector('.rhero__ribbon-shadow'), text = tp.parentNode;
-    var rImg = document.querySelector('.rhero__r'), oImg = document.querySelector('.rhero__o-r');
-    var one = meas.textContent;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) anim.remove();
-    function build() {
-      var h = box.getBoundingClientRect(), r = rImg.getBoundingClientRect(), o = oImg.getBoundingClientRect();
-      if (!r.height || !o.height) return;
-      var rx = r.left - h.left, ry = r.top - h.top, rw = r.width, rh = r.height;
-      var ox = o.left - h.left, oy = o.top - h.top, ow = o.width, oh = o.height;
-      // The hole of the R runs 132 to 262 across (of 403) and 103.6 to 200.3 down (of 452).
-      var holeH = rh * (96.7 / 452);
-      var t = Math.max(26, Math.min(44, holeH * 0.55)), k = t / 44, drop = 13 * k;
-      var cy = ry + rh * (152 / 452) - drop / 2;
-      // One smooth wave: its crest runs through the hole of the R, its trough through the O.
-      var xc = rx + rw * (197 / 403), xt = ox + ow * 0.5, L = xt - xc;
-      var yt = oy + oh * 0.64, mid = (cy + yt) / 2, amp = (yt - cy) / 2;
-      function y(x) { return mid - amp * Math.cos(Math.PI * (x - xc) / L); }
-      var step = 24, x0 = -200, x1 = h.width + 200, pts = [];
-      for (var x = x0; x < x1 + step; x += step) pts.push([x, y(x)]);
-      // Catmull-Rom through the samples, written as cubic Beziers.
-      var d = 'M ' + pts[0][0] + ' ' + pts[0][1].toFixed(1);
-      for (var i = 0; i < pts.length - 1; i++) {
-        var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
-        d += ' C ' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + ' ' + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + ' ' + p2[0] + ' ' + p2[1].toFixed(1);
-      }
-      path.setAttribute('d', d);
-      band.style.strokeWidth = shade.style.strokeWidth = t; edge.style.strokeWidth = t + 2;
-      shade.setAttribute('transform', 'translate(0 ' + drop.toFixed(1) + ')');
-      svg.style.fontSize = (25 * k).toFixed(1) + 'px';
-      text.setAttribute('dy', (9 * k).toFixed(1));
-      var setW = meas.getComputedTextLength();
-      if (!setW) return;
-      var n = Math.ceil((path.getTotalLength() + setW) / setW) + 1;
-      tp.firstChild.nodeValue = new Array(n + 1).join(one);
-      anim.setAttribute('to', String(-setW));
-      anim.setAttribute('dur', (setW / (55 * k)).toFixed(2) + 's');
+    var hero = document.querySelector('.rhero'), fit = hero && hero.querySelector('.rhero__fit');
+    if (!fit) return;
+    var layouts = [['Ro makes things', 'suck less.'], ['Ro makes', 'things', 'suck less.'], ['Ro makes', 'things', 'suck', 'less.']];
+    var key = '';
+    function render(lines) {
+      fit.innerHTML = '';
+      lines.forEach(function (t) { var s = document.createElement('span'); s.className = 'rhero__line'; s.textContent = t; fit.appendChild(s); });
+      return Array.prototype.slice.call(fit.children);
     }
+    function size(spans, W) {
+      spans.forEach(function (s) { s.style.fontSize = '100px'; });
+      spans.forEach(function (s) { s.style.fontSize = (100 * W / s.scrollWidth).toFixed(2) + 'px'; });
+    }
+    function build() {
+      var cs = getComputedStyle(hero);
+      var W = hero.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var H = hero.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      if (W <= 0 || H <= 0) return;
+      if (key === W + 'x' + H) return; key = W + 'x' + H;
+      fit.style.transform = 'translateY(-50%)';
+      var best = null;
+      layouts.forEach(function (lines, i) {
+        size(render(lines), W);
+        var miss = Math.abs(Math.log(H / fit.offsetHeight));
+        if (!best || miss < best.miss) best = { i: i, miss: miss };
+      });
+      size(render(layouts[best.i]), W);
+      var k = Math.max(.6, Math.min(1.6, H / fit.offsetHeight));
+      fit.style.transform = 'translateY(-50%) scaleY(' + k.toFixed(3) + ')';
+    }
+    function rebuild() { key = ''; build(); }
     build();
-    if (window.ResizeObserver) new ResizeObserver(build).observe(document.querySelector('.rhero__letters'));
-    window.addEventListener('load', build);
-    window.addEventListener('resize', build);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+    if (document.fonts && document.fonts.load) document.fonts.load('100px Anton').then(rebuild);
+    if (window.ResizeObserver) new ResizeObserver(build).observe(hero);
+    window.addEventListener('load', rebuild);
   })();
   </script>
   <script src="assets/site.js?v=9" defer></script>

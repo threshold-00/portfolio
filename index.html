@@ -35,7 +35,7 @@
   <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css?v=92">
-  <link rel="stylesheet" href="assets/landing.css?v=70">
+  <link rel="stylesheet" href="assets/landing.css?v=72">
 </head>
 <body>
   <header class="nav">
@@ -1004,9 +1004,9 @@
     window.addEventListener('load', rebuild);
   })();
 
-  // Project pile: the hero is pinned while the page scrolls through it. The first card sits in the
-  // middle from the start; each of the others rises from below and lands on top at its own slight
-  // angle. Everything follows the scroll position, so scrolling back up takes the cards off again.
+  // Project pile: the hero is pinned while the page scrolls through it. All the cards start piled
+  // up; as the page scrolls, they come off the top one at a time, sliding down and away, until the
+  // ;) behind them shows. Everything follows the scroll position, so scrolling back up piles them on again.
   (function () {
     var hero = document.querySelector('.rhero'), stage = hero && hero.querySelector('.rhero__stage');
     var cards = hero ? Array.prototype.slice.call(hero.querySelectorAll('.pile__card')) : [];
@@ -1014,26 +1014,25 @@
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var caption = stage.querySelector('.pile__caption');
     var rest = [[0, 0, -2], [7, -5, 4], [-8, 3, -6], [5, 6, 3], [-4, -7, 7], [9, 2, -4], [-6, 5, 5], [2, -3, -1]];
-    var ticking = false;
-    function ease(x) { return 1 - Math.pow(1 - x, 3); }
+    var N = cards.length, ticking = false;
+    cards.forEach(function (c, i) { c.style.zIndex = N - i; });
+    function ease(x) { return x * x * x; }
     function update() {
       ticking = false;
       var travel = hero.offsetHeight - stage.offsetHeight;
       var pinned = parseFloat(getComputedStyle(stage).top) - hero.getBoundingClientRect().top;
       var t = travel > 0 ? Math.max(0, Math.min(1, pinned / travel)) : 1;
-      var drop = stage.offsetHeight, top = null, last = 0;
+      var drop = stage.offsetHeight, top = null;
       cards.forEach(function (c, i) {
         var r = rest[i % rest.length];
-        var k = i === 0 || still ? 1 : Math.max(0, Math.min(1, t * (cards.length - 1) * 1.15 - (i - 1)));
+        var k = still ? 0 : Math.max(0, Math.min(1, t * N * 1.12 - i));
         var e = ease(k);
-        c.style.transform = 'translate(' + r[0] + 'px,' + (r[1] + (1 - e) * drop) + 'px) rotate(' + (r[2] + (1 - e) * 14 * (i % 2 ? 1 : -1)) + 'deg)';
-        c.style.visibility = k > 0 ? 'visible' : 'hidden';
-        if (k >= .6) top = c;
-        last = k;
+        c.style.transform = 'translate(' + r[0] + 'px,' + (r[1] + e * drop) + 'px) rotate(' + (r[2] + e * 14 * (i % 2 ? 1 : -1)) + 'deg)';
+        c.style.visibility = k < 1 ? 'visible' : 'hidden';
+        if (!top && k < .5) top = c;
       });
-      if (caption && top && caption.textContent !== top.dataset.caption) caption.textContent = top.dataset.caption;
-      // Once the last card has landed, a big ;) shows behind the pile.
-      stage.classList.toggle('is-wink', !still && last >= 1);
+      var text = top ? top.dataset.caption : '';
+      if (caption && caption.textContent !== text) caption.textContent = text;
     }
     function queue() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
     window.addEventListener('scroll', queue, { passive: true });

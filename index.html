@@ -819,7 +819,7 @@
     })();
 
     // Client logos: one row that drifts left on its own and moves further as the page scrolls,
-    // like the testimonials. A second, hidden copy follows the first so the row never runs out.
+    // like the testimonials. Hidden copies follow the first so the row never runs out, however wide the screen.
     (function () {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       var win = document.querySelector('.proof__window');
@@ -827,7 +827,13 @@
       var set = track.querySelector('.proof__logos');
       document.documentElement.classList.add('proof-js');
       var width = 0, pos = 0, held = false, lastY = window.scrollY, last = performance.now();
-      function measure() { width = set.offsetWidth; }
+      var copy = track.querySelector('.proof__logos[aria-hidden="true"]');
+      function measure() {
+        width = set.offsetWidth;
+        // Enough hidden copies to cover the widest screen plus one set, so the row never runs out.
+        var need = width ? Math.ceil((win.offsetWidth + width) / width) : 2;
+        while (copy && track.children.length < need) track.appendChild(copy.cloneNode(true));
+      }
       win.addEventListener('mouseenter', function () { held = true; });
       win.addEventListener('mouseleave', function () { held = false; });
       win.addEventListener('focusin', function () { held = true; });

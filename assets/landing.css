@@ -581,3 +581,15 @@ body *, body *::before, body *::after { letter-spacing: 0 !important; }
 /* Device mockups are framed with their own margins: never crop them, whatever the frame's shape. */
 .intro__slide[data-slide="0"], .intro__slide[data-slide="2"], .intro__slide[data-slide="3"] { background: #000; }
 .intro__slide[data-slide="0"] img, .intro__slide[data-slide="2"] img, .intro__slide[data-slide="3"] img { object-fit: contain; }
+
+/* Every Featured picture shows whole at every width (Ro, 17 Dec 2026): contain, centred, the slide colour fills the rest. */
+.intro__slide img, .intro__slide--fit img, .intro__slide--sharp img { object-fit: contain !important; object-position: 50% 50%; }
+.intro__slide[data-slide="4"] { background: #000; }
+
+/* NorthEx slide: the wordmark is live, on the caption's left edge (Ro, 17 Dec 2026). */
+.intro__slide .intro__brand { position: absolute; inset: auto; left: 30px; top: 28px; width: auto; height: 22px; z-index: 1; object-fit: initial !important; }
+.intro__slide--fit[data-slide="1"] img:not(.intro__brand) { inset: 72px 0 112px; height: calc(100% - 184px); }
+@media (max-width: 800px) {
+  .intro__slide .intro__brand { left: 16px; top: 16px; height: 16px; }
+  .intro__slide--fit[data-slide="1"] img:not(.intro__brand) { inset: 48px 0 112px; height: calc(100% - 160px); }
+}

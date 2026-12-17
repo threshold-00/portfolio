@@ -558,3 +558,15 @@ body *, body *::before, body *::after { letter-spacing: 0 !important; }
 /* Hero pile cards have rounded corners like the rest of the site's pictures. */
 .pile__card { border-radius: 14px; }
 .pile__link, .pile__link img { border-radius: inherit; overflow: hidden; }
+
+/* Featured list: the open item gets room to breathe above and below (Ro, 17 Dec 2026). */
+.intro__list li { transition: margin .35s ease; }
+.intro__list li:has(.intro__word.is-on) { margin: 28px 0; }
+.intro__list li:first-child:has(.intro__word.is-on) { margin-top: 0; }
+.intro__list li:last-child:has(.intro__word.is-on) { margin-bottom: 0; }
+.intro__list .intro__sum.is-on { padding: 12px 0 4px; }
+@media (max-width: 800px) {
+  .intro__list li:has(.intro__word.is-on) { margin: 16px 0; }
+  .intro__list .intro__sum.is-on { padding: 8px 0 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .intro__list li { transition: none; } }

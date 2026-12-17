@@ -546,3 +546,15 @@ body *, body *::before, body *::after { letter-spacing: 0 !important; }
 .intro__list .intro__sum.is-on { opacity: 1; padding: 8px 0 14px; }
 @media (max-width: 800px) { .intro__list .intro__sum { font-size: 14px; line-height: 20px; } }
 @media (prefers-reduced-motion: reduce) { .intro__list .intro__more, .intro__list .intro__sum { transition: none; } }
+
+/* Featured list: titles not yet opened are strongly greyed out (Ro, 17 Dec 2026). */
+:root { --intro-idle: #c8c8c8; --intro-idle-hover: #767676; }
+:root[data-theme="dark"] { --intro-idle: #404040; --intro-idle-hover: #8a8a8a; }
+.intro__list .intro__word, .intro__list .intro__word .intro__num { color: var(--intro-idle); }
+.intro__list .intro__word:hover, .intro__list .intro__word:hover .intro__num { color: var(--intro-idle-hover); }
+.intro__list .intro__word.is-on, .intro__list .intro__word.is-on .intro__num { color: var(--ink); }
+.intro__list .intro__word:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+
+/* Hero pile cards have rounded corners like the rest of the site's pictures. */
+.pile__card { border-radius: 14px; }
+.pile__link, .pile__link img { border-radius: inherit; overflow: hidden; }

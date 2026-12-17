@@ -1476,3 +1476,5 @@ body *, body *::before, body *::after { letter-spacing: 0 !important; }
 body, button, input, textarea, select { word-spacing: .08em; }
 button, input, textarea, select, summary { font-family: var(--font); }
 .nav__links, .nav__cta, .nav__status, .nav .theme-toggle { font-size: 16px; }
+.card__media--realdays { --media-bg: #171719; }   /* the getrealdays.com hero background */
+.card__media--realdays .card__video { border-radius: 0; }

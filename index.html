@@ -35,7 +35,7 @@
   <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css?v=96">
-  <link rel="stylesheet" href="assets/landing.css?v=83">
+  <link rel="stylesheet" href="assets/landing.css?v=85">
 </head>
 <body>
   <header class="nav">
@@ -97,16 +97,12 @@
       <section class="intro" aria-label="Featured work">
         <div class="intro__text">
           <ul class="intro__lede intro__list">
-            <li><button class="intro__word is-on" type="button" data-word="0"><span class="intro__num" aria-hidden="true">01</span>Design <span class="intro__sub">(UX/UI)</span></button></li>
-            <li><button class="intro__word" type="button" data-word="1"><span class="intro__num" aria-hidden="true">02</span>Brand</button></li>
-            <li><button class="intro__word" type="button" data-word="2"><span class="intro__num" aria-hidden="true">03</span>Product growth</button></li>
-            <li><button class="intro__word" type="button" data-word="3"><span class="intro__num" aria-hidden="true">04</span>Complex systems</button></li>
-            <li><button class="intro__word" type="button" data-word="4"><span class="intro__num" aria-hidden="true">05</span>Research</button></li>
+            <li><button class="intro__word is-on" type="button" data-word="0"><span class="intro__num" aria-hidden="true">01</span>Design <span class="intro__sub">(UX/UI)</span></button><div class="intro__more"><p class="intro__sum is-on" data-sum="0">Designing Afterpay’s new B2B website for every international market, with AI workflows that go from strategy to wireframes to UI.</p></div></li>
+            <li><button class="intro__word" type="button" data-word="1"><span class="intro__num" aria-hidden="true">02</span>Brand</button><div class="intro__more"><p class="intro__sum" data-sum="1">Designing a digital-first visual identity for NorthEx, a business transformation company: motif, wordmark, colour, type and photography.</p></div></li>
+            <li><button class="intro__word" type="button" data-word="2"><span class="intro__num" aria-hidden="true">03</span>Product growth</button><div class="intro__more"><p class="intro__sum" data-sum="2">Setting up Afterpay’s Global CRO (Conversion Rate Optimisation) program, with a UX lens.</p></div></li>
+            <li><button class="intro__word" type="button" data-word="3"><span class="intro__num" aria-hidden="true">04</span>Complex systems</button><div class="intro__more"><p class="intro__sum" data-sum="3">Defined the design and research direction for SAF3, an institutional crypto custody solution from NAB and Zodia Custody’s partnership to bridge traditional finance and crypto.</p></div></li>
+            <li><button class="intro__word" type="button" data-word="4"><span class="intro__num" aria-hidden="true">05</span>Research</button><div class="intro__more"><p class="intro__sum" data-sum="4">Working with the Department of Transport and Planning to ensure new myki system meets the needs of Victoria’s general public.</p></div></li>
           </ul>
-          <div class="intro__meta">
-            
-            <div class="intro__sums" aria-live="polite"><p class="intro__sum is-on" data-sum="0">Designing Afterpay’s new B2B website for every international market, with AI workflows that go from strategy to wireframes to UI.</p><p class="intro__sum" data-sum="1">Designing a digital-first visual identity for NorthEx, a business transformation company: motif, wordmark, colour, type and photography.</p><p class="intro__sum" data-sum="2">Setting up Afterpay’s Global CRO (Conversion Rate Optimisation) program, with a UX lens.</p><p class="intro__sum" data-sum="3">Defined the design and research direction for SAF3, an institutional crypto custody solution from NAB and Zodia Custody’s partnership to bridge traditional finance and crypto.</p><p class="intro__sum" data-sum="4">Working with the Department of Transport and Planning to ensure new myki system meets the needs of Victoria’s general public.</p></div>
-          </div>
         </div>
         <div class="intro__media">
           <div class="intro__slide intro__slide--fit is-on" data-slide="0">
@@ -1051,5 +1047,17 @@
   })();
   </script>
   <script src="assets/site.js?v=9" defer></script>
+<script>
+/* Featured work: a click anywhere on the picture opens that case study, like its View link (Ro, 17 Dec 2026). */
+(function () {
+  var media = document.querySelector('.intro__media');
+  if (!media) return;
+  media.addEventListener('click', function (e) {
+    if (e.target.closest('a, button')) return;
+    var view = media.querySelector('.intro__slide.is-on .intro__view');
+    if (view) view.click();
+  });
+})();
+</script>
 </body>
 </html>

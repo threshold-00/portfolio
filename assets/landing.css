@@ -537,3 +537,12 @@ body *, body *::before, body *::after { letter-spacing: 0 !important; }
 @media (min-width: 801px) {
   .intro__media { align-self: center; aspect-ratio: 4 / 3; max-height: calc(100% - 64px); margin-right: var(--gutter); border-radius: 12px; }
 }
+.intro__media { cursor: pointer; }   /* the whole picture opens the case study */
+
+/* Featured list: the description sits under the active title and opens like an accordion (Ro, 17 Dec 2026). */
+.intro__list .intro__more { display: grid; grid-template-rows: 0fr; padding-left: 1.2em; transition: grid-template-rows .35s ease; }
+.intro__list li:has(.intro__word.is-on) .intro__more { grid-template-rows: 1fr; }
+.intro__list .intro__sum { position: static; min-height: 0; overflow: hidden; max-width: 420px; margin: 0; padding: 0; color: var(--muted); font-size: 16px; line-height: 22px; opacity: 0; transition: opacity .35s ease, padding .35s ease; }
+.intro__list .intro__sum.is-on { opacity: 1; padding: 8px 0 14px; }
+@media (max-width: 800px) { .intro__list .intro__sum { font-size: 14px; line-height: 20px; } }
+@media (prefers-reduced-motion: reduce) { .intro__list .intro__more, .intro__list .intro__sum { transition: none; } }

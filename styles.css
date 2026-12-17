@@ -1478,3 +1478,5 @@ button, input, textarea, select, summary { font-family: var(--font); }
 .nav__links, .nav__cta, .nav__status, .nav .theme-toggle { font-size: 16px; }
 .card__media--realdays { --media-bg: #171719; }   /* the getrealdays.com hero background */
 .card__media--realdays .card__video { border-radius: 0; }
+.case__credit { margin: 8px auto 0; padding: 0 var(--gutter); max-width: 1200px; color: var(--muted); font-size: 12px; text-align: center; }
+.case__credit a { color: inherit; text-decoration: underline; }

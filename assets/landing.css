@@ -570,3 +570,10 @@ body *, body *::before, body *::after { letter-spacing: 0 !important; }
   .intro__list .intro__sum.is-on { padding: 8px 0 2px; }
 }
 @media (prefers-reduced-motion: reduce) { .intro__list li { transition: none; } }
+
+/* NorthEx slide: the flat-lay sits on the brand's ion mist, so its caption is dark. */
+.intro__slide--fit[data-slide="1"] { background: #d9d9d9; }
+.intro__slide[data-slide="1"] .intro__cap { color: #111; }
+.intro__slide[data-slide="1"] .intro__view { color: #111; border-color: #111; }
+.intro__credit { margin-top: 4px; font-size: 11px; opacity: .75; }
+.intro__credit a { color: inherit; text-decoration: underline; }

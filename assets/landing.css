@@ -577,3 +577,7 @@ body *, body *::before, body *::after { letter-spacing: 0 !important; }
 .intro__slide[data-slide="1"] .intro__view { color: #111; border-color: #111; }
 .intro__credit { margin-top: 4px; font-size: 11px; opacity: .75; }
 .intro__credit a { color: inherit; text-decoration: underline; }
+
+/* Device mockups are framed with their own margins: never crop them, whatever the frame's shape. */
+.intro__slide[data-slide="0"], .intro__slide[data-slide="2"], .intro__slide[data-slide="3"] { background: #000; }
+.intro__slide[data-slide="0"] img, .intro__slide[data-slide="2"] img, .intro__slide[data-slide="3"] img { object-fit: contain; }

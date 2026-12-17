@@ -593,3 +593,18 @@ body *, body *::before, body *::after { letter-spacing: 0 !important; }
   .intro__slide .intro__brand { left: 16px; top: 16px; height: 16px; }
   .intro__slide--fit[data-slide="1"] img:not(.intro__brand) { inset: 48px 0 112px; height: calc(100% - 160px); }
 }
+
+/* Clean frames (Ro, 17 Dec 2026). Every Featured image is exported at 4:3 with its own background
+   edge to edge, so it fills the frame with no strip. Mockups (slides 0 to 2) carry no dark fade; the
+   photo-like slides (3, 4) keep a fade behind the caption. */
+.intro__slide img, .intro__slide--fit img, .intro__slide--sharp img { object-fit: cover !important; inset: 0 !important; width: 100% !important; height: 100% !important; }
+.intro__slide .intro__brand { inset: 28px auto auto 30px !important; width: auto !important; height: 22px !important; object-fit: initial !important; }
+.intro__slide[data-slide="0"]::after, .intro__slide[data-slide="1"]::after, .intro__slide[data-slide="2"]::after { display: none; }
+.intro__slide[data-slide="0"], .intro__slide[data-slide="2"] { background: #141414; }
+.intro__slide[data-slide="1"] { background: #d9d9d9; }
+.intro__media { border-radius: 12px; isolation: isolate; }
+@media (max-width: 800px) {
+  .intro { grid-template-rows: auto 1fr; }
+  .intro__media { aspect-ratio: 4 / 3; margin: 16px var(--gutter) 0; }
+  .intro__slide .intro__brand { inset: 16px auto auto 16px !important; height: 16px !important; }
+}

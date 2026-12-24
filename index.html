@@ -34,8 +34,8 @@
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=98">
-  <link rel="stylesheet" href="assets/landing.css?v=93">
+  <link rel="stylesheet" href="styles.css?v=99">
+  <link rel="stylesheet" href="assets/landing.css?v=94">
 </head>
 <body>
   <header class="nav">
@@ -1001,7 +1001,7 @@
     }
     function rebuild() { key = ''; build(); }
     build();
-    if (document.fonts && document.fonts.load) document.fonts.load('700 100px "Neue Montreal Caps"').then(rebuild);
+    if (document.fonts && document.fonts.load) document.fonts.load('700 100px "Neue Montreal"').then(rebuild);
     if (window.ResizeObserver) new ResizeObserver(build).observe(hero);
     window.addEventListener('load', rebuild);
   })();

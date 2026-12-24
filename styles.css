@@ -1,22 +1,10 @@
 /* Rowena Baulch portfolio
    Tokens pulled from the Figma Sites build (Desktop 1280 / Tablet 800 / Mobile 375). */
 
-/* Neue Haas Grotesk. The @font-face rules only use local(), so the site uses a copy
-   installed on the visitor's device and never serves font files. To show it to every
-   visitor, add an Adobe Fonts web project (Creative Cloud) and link its kit in <head>;
-   the kit's family names are already in --font below. Otherwise visitors get Helvetica Neue. */
-@font-face {
-  font-family: "Site Grotesk";
-  src: local("Neue Haas Grotesk Text Pro"), local("NeueHaasGroteskText W01"), local("NHaasGroteskTXPro-55Rg");
-  font-weight: 400;
-  font-style: normal;
-}
-@font-face {
-  font-family: "Site Grotesk";
-  src: local("Neue Haas Grotesk Text Pro Bold"), local("NeueHaasGroteskText W01 Bd"), local("NHaasGroteskTXPro-75Bd");
-  font-weight: 700;
-  font-style: normal;
-}
+/* Neue Montreal (Pangram Pangram), the one typeface on the site (Ro, 24 Dec 2026). Regular and Bold
+   are served from assets/fonts, so every visitor sees them. There is no Medium file, so 500 shows as Regular. */
+@font-face { font-family: "Neue Montreal"; font-weight: 400; font-display: swap; src: url("assets/fonts/neue-montreal-regular.woff2") format("woff2"); }
+@font-face { font-family: "Neue Montreal"; font-weight: 700; font-display: swap; src: url("assets/fonts/neue-montreal-bold.woff2") format("woff2"); }
 
 :root {
   color-scheme: light;
@@ -46,7 +34,7 @@
   --inset: calc(var(--gutter) + 14px); /* project rows sit further in */
   --gap: 20px;
 
-  --font: "Site Grotesk", "neue-haas-grotesk-text", "neue-haas-grotesk-display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font: "Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 /* Dark theme: set by the contrast toggle, or by the system when no choice is saved. */
@@ -1465,12 +1453,8 @@ legend.field__label { margin-bottom: 8px; }
 .card__lock { display: flex; align-items: center; gap: 4px; margin: 6px 0 0; color: var(--muted); font-size: 14px; }
 .card__lock .icon { width: 16px; height: 16px; }
 
-/* One type style on every page (Ro, 17 Dec 2026): the homepage's Neue Haas Grotesk Display
-   faces, 0 tracking and 16px nav, now shared so project pages, the lock screen and form fields match. */
-@font-face { font-family: "Ro Grotesk"; font-weight: 400; src: local("NeueHaasDisplay-Roman"), local("Neue Haas Grotesk Display Pro 55 Roman"), local("Neue Haas Grotesk Text Pro"), local("NHaasGroteskTXPro-55Rg"); }
-@font-face { font-family: "Ro Grotesk"; font-weight: 500; src: local("NeueHaasDisplay-Mediu"), local("NeueHaasDisplay-Medium"), local("Neue Haas Grotesk Display Pro 65 Medium"); }
-@font-face { font-family: "Ro Grotesk"; font-weight: 700; src: local("NeueHaasDisplay-Bold"), local("Neue Haas Grotesk Display Pro 75 Bold"), local("Neue Haas Grotesk Text Pro Bold"), local("NHaasGroteskTXPro-75Bd"); }
-:root { --font: "Ro Grotesk", "Site Grotesk", "Neue Haas Grotesk Text Pro", "Neue Haas Grotesk Display Pro", "Neue Haas Grotesk", "neue-haas-grotesk-text", "neue-haas-grotesk-display", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+/* One type style on every page (Ro, 17 Dec 2026): Neue Montreal,
+   0 tracking and 16px nav, now shared so project pages, the lock screen and form fields match. */
 body, body * { font-family: var(--font); }
 body *, body *::before, body *::after { letter-spacing: 0 !important; }
 body, button, input, textarea, select { word-spacing: .08em; }

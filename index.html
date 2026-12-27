@@ -35,7 +35,7 @@
   <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css?v=99">
-  <link rel="stylesheet" href="assets/landing.css?v=97">
+  <link rel="stylesheet" href="assets/landing.css?v=98">
 </head>
 <body>
   <header class="nav">
@@ -1033,7 +1033,7 @@
     // Research, Design, Product growth and Complex systems, each with its project.
     (function () {
       var root = document.documentElement;
-      var hero = document.querySelector('.rhero');
+      var help = document.getElementById('help');
       var wrap = document.getElementById('intro-scroll');
       var words = wrap.querySelectorAll('[data-word]');
       var slides = wrap.querySelectorAll('[data-slide]');
@@ -1054,10 +1054,9 @@
       }
       function update() {
         ticking = false;
-        // The fade starts once the project pile is complete and the hero starts to scroll away.
-        var stage = hero.querySelector('.rhero__stage') || hero;
-        var past = parseFloat(getComputedStyle(stage).top || 0) - hero.getBoundingClientRect().top - (hero.offsetHeight - stage.offsetHeight);
-        var p = clamp(past / (stage.offsetHeight * 0.75));
+        // The white hero runs straight into the white "Four ways" section, so the page only
+        // fades to its own theme as the end of that section passes under the nav.
+        var p = clamp((45 + 160 - help.getBoundingClientRect().bottom) / 160);
         root.style.setProperty('--p', p.toFixed(3));
         root.classList.toggle('is-past-hero', p >= .535);
         var t = clamp(-wrap.getBoundingClientRect().top / range());

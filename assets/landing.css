@@ -607,8 +607,8 @@ body *, body *::before, body *::after { letter-spacing: 0 !important; }
 
 /* Four ways Ro helps (Ro, 27 Dec 2026): rows under the hero, on the same column tracks as Who is Ro.
    Each row opens the slide-out panel. */
-/* White on black in both themes (Ro, 27 Dec 2026), with subtext brighter than the site's usual grey. */
-.help { --paper: #000; --ink: #f2f2f2; --line: #333; --help-by: #c8c8c8; background: var(--paper); color: var(--ink); }
+/* Always a white section with black text, lines and arrows, in both themes (Ro, 27 Dec 2026). */
+.help { --paper: #fff; --ink: #000; --line: #000; --help-by: #000; background: var(--paper); color: var(--ink); }
 .help { display: grid; grid-template-columns: 1fr minmax(0, 527px) 220px; gap: 0 var(--gap); align-items: start; padding: 112px var(--gutter) 128px; border-bottom: var(--hair) solid var(--line); }
 .help__title { margin: 0; max-width: 10.5em; font-size: 48px; line-height: 1.02; font-weight: 400; text-wrap: balance; }
 .help__lede { grid-column: 2 / -1; max-width: 640px; margin: 4px 0 0; font-size: 24px; line-height: 30px; text-wrap: pretty; }
@@ -620,10 +620,9 @@ body *, body *::before, body *::after { letter-spacing: 0 !important; }
 .help__open::after { content: ""; position: absolute; inset: 0; }   /* the whole row is the button */
 .help__open:focus { outline: none; }
 .using-keyboard .help__open:focus-visible::after { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 4px; }
-.help__by { margin: 0; color: var(--help-by); font-size: 18px; line-height: 24px; text-wrap: balance; transition: color .2s ease; }
+.help__by { margin: 0; color: var(--help-by); font-size: 18px; line-height: 24px; text-wrap: balance; }
 .help__item > .icon { justify-self: end; width: 24px; height: 24px; fill: currentColor; transition: transform .25s ease; }
 @media (hover: hover) {
-  .help__item:hover .help__by { color: var(--ink); }
   .help__item:hover > .icon { transform: translateX(4px); }
 }
 /* Inside the panel */
@@ -673,4 +672,4 @@ body *, body *::before, body *::after { letter-spacing: 0 !important; }
   .help__stats dd { font-size: 24px; line-height: 28px; }
   .help__project { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; }
 }
-@media (prefers-reduced-motion: reduce) { .help__item > .icon, .help__by, .help__book { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .help__item > .icon, .help__book { transition: none; } }

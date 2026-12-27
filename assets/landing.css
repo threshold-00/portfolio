@@ -626,11 +626,31 @@ body *, body *::before, body *::after { letter-spacing: 0 !important; }
   .help__item:hover > .icon { transform: translateX(4px); }
 }
 /* Inside the panel */
+.study .case__head:has(.help__stats) .case__summary { color: color-mix(in srgb, var(--ink) 72%, var(--paper)); }
 .help__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 32px 0 0; }
 .help__stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; padding: 20px; border-radius: 16px; background: color-mix(in srgb, var(--ink) 10%, var(--paper)); }   /* the number reads first, the label is still its term */
 .help__stats dd { margin: 0; font-size: 34px; line-height: 38px; }
 .help__stats dt { color: color-mix(in srgb, var(--ink) 72%, var(--paper)); font-size: 16px; line-height: 22px; }
 .help__stats dt, .help__project p, .study .case__steps li { text-wrap: pretty; }
+/* What Ro can do, then the loop Ro works in. Each way has its own loop (Ro, 27 Dec 2026). */
+.help__ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 22px; }
+.help__ways li { padding-top: 14px; border-top: var(--hair) solid var(--line); text-wrap: pretty; }
+.help__ways li::marker { content: none; }
+.study .case__row > .section-title:has(+ .help__note) { margin-bottom: 6px; }
+.help__note { margin: 0; color: color-mix(in srgb, var(--ink) 72%, var(--paper)); font-size: 16px; line-height: 22px; }
+.loop { display: block; width: 100%; max-width: 460px; height: auto; margin: 32px auto 36px; overflow: visible; }
+.loop path { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.loop__arc--again path:first-child { stroke-dasharray: 1 6; stroke-width: 2; }   /* dotted: the way back round */
+.loop circle { fill: var(--ink); }
+.loop text { fill: var(--ink); }
+.loop .loop__n { fill: var(--paper); font-size: 15px; }
+.loop__name { font-size: 19px; }
+.loop__mid { font-size: 16px; }
+.loop__arc, .loop__step { animation: loop-in .4s ease both; animation-delay: calc(.35s + var(--i) * .16s); }
+@keyframes loop-in { from { opacity: 0; } }
+.help__steps b { display: block; font-weight: 400; }
+.help__steps li > span:last-child { color: color-mix(in srgb, var(--ink) 72%, var(--paper)); }
+.help__steps b { color: var(--ink); }
 .help__projects { margin: 0; padding: 0; list-style: none; }
 .help__project { position: relative; display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 20px; align-items: start; padding: 20px 0; border-top: var(--hair) solid var(--line); }
 .help__project::marker { content: none; }
@@ -643,7 +663,7 @@ body *, body *::before, body *::after { letter-spacing: 0 !important; }
 .help__project h4 a::after { content: ""; position: absolute; inset: 0; }
 .help__project h4 a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
 .help__project:hover h4 a { text-decoration: underline; text-underline-offset: 3px; }
-.help__project p { margin: 6px 0 0; color: var(--muted); font-size: 16px; line-height: 22px; }
+.help__project p { margin: 6px 0 0; color: color-mix(in srgb, var(--ink) 72%, var(--paper)); font-size: 16px; line-height: 22px; }
 .help__project .card__lock { font-size: 14px; }
 .help__book { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; margin-top: 32px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font: inherit; font-size: 16px; cursor: pointer; transition: opacity .2s ease; }
 .help__book:hover { opacity: .85; }
@@ -669,7 +689,8 @@ body *, body *::before, body *::after { letter-spacing: 0 !important; }
 }
 @media (max-width: 480px) {
   .help__stats > div { padding: 16px; }
+  .help__ways { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .help__stats dd { font-size: 24px; line-height: 28px; }
   .help__project { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; }
 }
-@media (prefers-reduced-motion: reduce) { .help__item > .icon, .help__book { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .loop__arc, .loop__step { animation: none; } .help__item > .icon, .help__book { transition: none; } }
